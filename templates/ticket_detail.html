@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket #{{ ticket.id }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Helpdesk</a> |
+        <a href="/new">Submit Ticket</a> |
+        <a href="/tickets">View tickets</a>
+    </nav>
+
+    <h1>Ticket #{{ ticket.id }}: {{ ticket.subject }}</h1>
+
+    <p><strong>Status:</strong> {{ ticket.status }}</p>
+    <p><strong>Name:</strong> {{ ticket.name }}</p>
+    <p><strong>Email:</strong> {{ ticket.email }}</p>
+
+    <h2>Description</h2>
+    <p>{{ ticket.description }}</p>
+
+    <p>
+        <a href="/ticket/{{ ticket.id }}/edit">Edit this ticket</a> |
+        <a href="/tickets">Back to all tickets</a>
+    </p>
+</body>
+</html>

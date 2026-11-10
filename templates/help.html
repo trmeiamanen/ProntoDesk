@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Support</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Helpdesk</a> |
+        <a href="/new">Submit Ticket</a> |
+        <a href="/tickets">View tickets</a>
+    </nav>
+
+    <h1>Customer Support Service</h1>
+
+    <p>Having a problem with one of our products or services? Submit a support
+    ticket and our team will look into it.</p>
+
+    <p>Tell us your name, email, a short subject and a description of the issue.
+    You can check the list of tickets at any time to see whether yours is
+    open, in progress or resolved.</p>
+
+    <a href="/new">Submit a ticket</a>
+</body>
+</html>

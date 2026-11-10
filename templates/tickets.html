@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Tickets</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Helpdesk</a> |
+        <a href="/new">Submit Ticket</a> |
+        <a href="/tickets">View tickets</a>
+    </nav>
+
+    <h1>Submitted Tickets</h1>
+        <p class="filters">
+    Show:
+            <a href="/tickets" {% if show == 'all' %}class="active"{% endif %}>All</a> |
+            <a href="/tickets?show=unresolved" {% if show == 'unresolved' %}class="active"{% endif %}>Unresolved</a> |
+            <a href="/tickets?show=resolved" {% if show == 'resolved' %}class="active"{% endif %}>Resolved</a>
+        </p>
+    {% if tickets %}
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Subject</th>
+            <th>Status</th>
+        </tr>
+        {% for t in tickets %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.name }}</td>
+            <td><a href="/ticket/{{ t.id }}">{{ t.subject }}</a></td>
+            <td>{{ t.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No tickets to show</p>
+    {% endif %}
+</body>
+</html>

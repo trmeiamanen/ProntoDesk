@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Ticket #{{ ticket.id }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+    
+</body>
+<body>
+    <nav>
+        <a href="/">Helpdesk</a> |
+        <a href="/new">Submit Ticket</a> |
+        <a href="/tickets">View tickets</a>
+    </nav>
+
+    <h1>Edit Ticket #{{ ticket.id }}</h1>
+
+    <form method="POST">
+        <label for="name">Name</label><br>
+        <input type="text" id="name" name="name" value="{{ ticket.name }}" required><br><br>
+
+        <label for="email">Email</label><br>
+        <input type="text" id="email" name="email" value="{{ ticket.email }}" required><br><br>
+
+        <label for="subject">Subject</label><br>
+        <input type="text" id="subject" name="subject" value="{{ ticket.subject }}" maxlength="150" required><br><br>
+
+        <label for="description">Description</label><br>
+        <textarea id="description" name="description" rows="6" maxlength="500" required>{{ ticket.description }}</textarea><br>
+        <p id="counter">0 / 500</p>
+
+        <label for="status">Status</label><br>
+        <select id="status" name="status">
+            <option value="Open" {% if ticket.status == 'Open' %}selected{% endif %}>Open</option>
+            <option value="In Progress" {% if ticket.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+            <option value="Resolved" {% if ticket.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+        </select><br><br>
+
+        <button type="submit">Save changes</button>
+        <a href="/ticket/{{ ticket.id }}">Cancel</a>
+    </form>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

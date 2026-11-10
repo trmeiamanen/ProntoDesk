@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit a Ticket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+    
+</body>
+<body>
+    <nav>
+        <a href="/">Helpdesk</a> |
+        <a href="/new">Submit Ticket</a> |
+        <a href="/tickets">View tickets</a>
+    </nav>
+
+    <h1>Submit a Support Ticket</h1>
+
+    <form method="POST">
+        <label for="name">Name</label><br>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="email">Email</label><br>
+        <input type="text" id="email" name="email" required><br><br>
+
+        <label for="subject">Subject</label><br>
+        <input type="text" id="subject" name="subject" maxlength="150" required><br><br>
+
+        <label for="description">Description</label><br>
+        <textarea id="description" name="description" rows="6" maxlength="500" required></textarea><br>
+        <p id="counter">0 / 500</p>
+
+        <button type="submit">Submit ticket</button>
+    </form>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
