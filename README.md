@@ -2,25 +2,29 @@
 
 **Customer Support Ticket Web Application**
 
-A simple web application developed for the **Business Programming for Business** module of the **Digital4Business Master's Programme**, NOVA IMS Portugal.
+A web application developed for the **Business Programming for Business** module of the **Digital4Business Master's Programme**, NOVA IMS Portugal.
 
-ProntoDesk allows customers to submit support requests and provides a centralised interface to manage and track tickets until resolution.
+ProntoDesk allows users to submit support requests and provides a centralised interface to manage, monitor and track tickets until resolution.
 
 ## Features
 
-- Create support tickets with customer name, email, subject and description.
-- View all submitted tickets.
-- View individual ticket details.
-- Edit existing tickets and update their status.
-- Filter tickets by status: Open, In Progress and Resolved.
-- Basic JavaScript form validation and character counter.
-- SQLite database for persistent ticket storage.
+- Create support tickets with customer name, email, subject, description and priority (Low or High).
+- View and edit existing tickets, including their status and priority.
+- Manage ticket statuses: Open, In Progress and Resolved.
+- Automatically record ticket creation and resolution timestamps.
+- Filter tickets by resolution status (All, Unresolved, Resolved).
+- Browse tickets with pagination (10 tickets per page).
+- JavaScript email validation with a reusable error dialog and visual feedback.
+- Description character counter with a 500-character limit.
+- Light/Dark Mode with user preference saved in a browser cookie.
+- Responsive interface with reusable navigation and CSS components.
+- SQLite database with automatic initialisation and 75 sample tickets for testing.
 
 ## Technologies
 
 - **Backend:** Python, Flask, Flask-SQLAlchemy
 - **Database:** SQLite
-- **Frontend:** HTML, CSS, JavaScript
+- **Frontend:** HTML, CSS, JavaScript, Jinja2
 - **Development:** Visual Studio Code, Git, GitHub
 
 ## Requirements
@@ -32,31 +36,52 @@ ProntoDesk allows customers to submit support requests and provides a centralise
 
 ## Installation and Execution
 
-Clone the repository:
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/trmeiamanen/ProntoDesk.git
 cd ProntoDesk
 ```
 
-Install the dependencies:
+**2. Install the dependencies**
 
 ```bash
 pip install flask flask-sqlalchemy
 ```
 
-Start the application:
+**3. Start the application**
 
 ```bash
 python app.py
 ```
 
-Open `http://127.0.0.1:5000` in your browser.
+Open **http://127.0.0.1:5000** in your browser.
 
-The SQLite database is stored locally and is excluded from Git version control.
+On first execution, the application automatically creates the SQLite database and populates it with 75 sample tickets if the `ticket` table does not exist.
 
+### Database Reset
 
-**Submission deadline:** 21 December 2026
+To manually reset the database and reload the sample tickets:
+
+```bash
+python init_db.py
+```
+
+Type `RESET` when prompted.
+
+**Warning:** This deletes all existing tickets and recreates the table with the latest structure.
+
+The SQLite database (`instance/tickets.db`) is stored locally and excluded from Git version control.
+
+## Project Information
+
+- **Programme:** Digital4Business Master's Programme
+- **Institution:** NOVA IMS Portugal
+- **Module:** Business Programming for Business
+- **Project:** Option A – Customer Support Ticket Web App
+- **Lecturer:** Américo Rio
+- **Group:** 4
+- **Submission deadline:** 21 December 2026
 
 ## License
 

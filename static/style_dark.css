@@ -1,0 +1,47 @@
+/* ProntoDesk - Dark mode colours only. */
+:root {
+    --page-bg: #171923;
+    --text-primary: #e5e7eb;
+    --heading: #ef75c4;
+    --nav-gradient: linear-gradient(90deg, #a80668, #64155e);
+    --text-on-accent: #ffffff;
+    --nav-hover: rgba(255, 255, 255, 0.20);
+    --nav-active: rgba(0, 0, 0, 0.35);
+    --nav-active-underline: #ffffff;
+    --surface-bg: #252936;
+    --border-default: #555b70;
+    --button-bg: #bc087d;
+    --table-stripe: #303446;
+    --button-hover: #94208C;
+    --text-muted: #b7beca;
+    --error-border: #ff6464;
+    --input-error-bg: #48272f;
+    --input-error-shadow: 0 0 5px rgba(255, 100, 100, 0.4);
+    --error-focus-outline: #ff6464;
+    --accent-text: #ffb6e5;
+    --pagination-bg: #a80668;
+    --pagination-hover: #86115f;
+    --pagination-disabled: #8c93a4;
+    --hero-gradient: linear-gradient(120deg, #252936, #39263d);
+    --dialog-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    --dialog-backdrop: rgba(0, 0, 0, 0.65);
+    --error-heading: #ff8585;
+    --focus-outline: #ef75c4;
+    --badge-neutral-bg: #40495d;
+    --badge-neutral-text: #e5e7eb;
+    --badge-progress-bg: #594522;
+    --badge-progress-text: #ffe4a0;
+    --badge-resolved-bg: #204b3d;
+    --badge-resolved-text: #a3ebc6;
+    --badge-high-bg: #592a32;
+    --badge-high-text: #ffb1b1;
+    --panel-border: #404556;
+    --back-button-bg: #363b4d;
+    --back-button-hover: #454b60;
+    --toggle-bg: rgba(0, 0, 0, 0.3);
+    --toggle-border: rgba(255, 255, 255, 0.45);
+    --toggle-hover: rgba(0, 0, 0, 0.50);
+    --input-bg: #252936;
+    --ticket-link: #f09ad4;
+    --input-text: #e5e7eb;
+}

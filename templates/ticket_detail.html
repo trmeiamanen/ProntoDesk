@@ -2,28 +2,110 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Ticket #{{ ticket.id }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket #{{ ticket.id }} - ProntoDesk</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Common styling: layout, sizing and formatting -->
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style_common.css') }}">
+
+    <!-- Selected colour theme -->
+    <link id="themeStylesheet"
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+      data-light-url="{{ url_for('static', filename='style.css') }}"
+      data-dark-url="{{ url_for('static', filename='style_dark.css') }}">
+
+    <!-- Theme switcher -->
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+
 </head>
 <body>
-    <nav>
-        <a href="/">Helpdesk</a> |
-        <a href="/new">Submit Ticket</a> |
-        <a href="/tickets">View tickets</a>
-    </nav>
+    {% include 'navbar.html' %}
 
-    <h1>Ticket #{{ ticket.id }}: {{ ticket.subject }}</h1>
+      <main class="ticket-page">
 
-    <p><strong>Status:</strong> {{ ticket.status }}</p>
-    <p><strong>Name:</strong> {{ ticket.name }}</p>
-    <p><strong>Email:</strong> {{ ticket.email }}</p>
+        <!-- Ticket heading -->
+        <header class="ticket-heading">
 
-    <h2>Description</h2>
-    <p>{{ ticket.description }}</p>
+            <div class="ticket-breadcrumb">
+                Ticket #{{ ticket.id }}
+            </div>
 
-    <p>
-        <a href="/ticket/{{ ticket.id }}/edit">Edit this ticket</a> |
-        <a href="/tickets">Back to all tickets</a>
-    </p>
+            <h1>{{ ticket.subject }}</h1>
+
+            <div class="ticket-badges">
+                <span class="ticket-badge status-{{ ticket.status | lower | replace(' ', '-') }}">
+                    {{ ticket.status }}
+                </span>
+
+                <span class="ticket-badge priority-{{ ticket.priority | lower }}">
+                    {{ ticket.priority }} Priority
+                </span>
+            </div>
+
+        </header>
+
+        <!-- Main ticket content -->
+        <div class="ticket-layout">
+
+            <!-- Left: Description and actions -->
+            <section class="ticket-main">
+
+                <h2>Description</h2>
+
+                <div class="ticket-description">{{ ticket.description }}</div>
+
+                <div class="ticket-actions">
+                    <a class="ticket-edit-button"
+                       href="{{ url_for('edit_ticket', id=ticket.id) }}">
+                        Edit Ticket
+                    </a>
+
+                    <a class="ticket-back-button"
+                       href="{{ url_for('list_tickets') }}">
+                        Back to Tickets
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- Right: Ticket details -->
+            <aside class="ticket-sidebar">
+
+                <h2>Ticket Details</h2>
+
+                <div class="ticket-field">
+                    <span class="ticket-field-label">Reported by</span>
+                    <span class="ticket-field-value">
+                        {{ ticket.name }} - {{ ticket.email }}
+                    </span>
+                </div>
+
+                <div class="ticket-field">
+                    <span class="ticket-field-label">Created</span>
+                    <span>
+                        {{ ticket.created_at.strftime('%Y-%m-%d %H:%M') }}
+                    </span>
+                </div>
+
+                <div class="ticket-field">
+                    <span class="ticket-field-label">Resolved</span>
+                    <span>
+                        {% if ticket.resolved_at %}
+                            {{ ticket.resolved_at.strftime('%Y-%m-%d %H:%M') }}
+                        {% else %}
+                            Not resolved
+                        {% endif %}
+                    </span>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
 </body>
 </html>

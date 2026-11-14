@@ -1,0 +1,560 @@
+/* ProntoDesk - shared layout and component styling.
+   Colours are defined in style.css (light) or style_dark.css (dark). */
+
+/* ==========================================
+   1. GENERAL PAGE STYLING
+   ========================================== */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 1200px;
+    width: 95%;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: var(--page-bg);
+    color: var(--text-primary);
+}
+
+/* Headings */
+h1 {
+    color: var(--heading);
+}
+
+
+/* ==========================================
+   2. NAVIGATION BAR
+   ========================================== */
+
+nav {
+    background: var(--nav-gradient);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+nav a {
+    display: inline-block;
+    color: var(--text-on-accent);
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-right: 5px;
+}
+
+nav a:hover {
+    background-color: var(--nav-hover);
+}
+
+nav a.active {
+    background-color: var(--nav-active);
+    border-bottom: 2px solid var(--nav-active-underline);
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   3. TABLES
+   ========================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--surface-bg);
+}
+
+th, td {
+    border: 1px solid var(--border-default);
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--button-bg);
+    color: var(--text-on-accent);
+}
+
+tr:nth-child(even) {
+    background-color: var(--table-stripe);
+}
+
+/* Ticket date columns */
+.tickets-table th:nth-child(6),
+.tickets-table td:nth-child(6),
+.tickets-table th:nth-child(7),
+.tickets-table td:nth-child(7) {
+    min-width: 145px;
+    white-space: nowrap;
+}
+
+/* Responsive tables */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* Links within ticket content (navigation and action buttons keep their own colours) */
+.tickets-table a,
+.filters a,
+.ticket-description a,
+.ticket-breadcrumb a {
+    color: var(--ticket-link);
+}
+
+/* ==========================================
+   4. FORMS AND BUTTONS
+   ========================================== */
+
+input, textarea, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border-default);
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit;
+    background-color: var(--input-bg);
+    color: var(--input-text);
+}
+
+button {
+    background-color: var(--button-bg);
+    color: var(--text-on-accent);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--button-hover);
+}
+
+/* Description character counter */
+#counter {
+    font-size: 0.9em;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* Invalid form fields */
+input.input-error {
+    border: 2px solid var(--error-border);
+    background-color: var(--input-error-bg);
+    box-shadow: var(--input-error-shadow);
+}
+
+input.input-error:focus {
+    outline: 2px solid var(--error-focus-outline);
+    outline-offset: 1px;
+}
+
+
+/* ==========================================
+   5. TICKET LIST AND PAGINATION
+   ========================================== */
+
+/* Active status filter */
+.filters a.active {
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--accent-text);
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.pagination a {
+    padding: 8px 12px;
+    background-color: var(--pagination-bg);
+    color: var(--text-on-accent);
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.pagination a:hover {
+    background-color: var(--pagination-hover);
+}
+
+.pagination .disabled {
+    padding: 8px 12px;
+    color: var(--pagination-disabled);
+}
+
+.pagination .current-page {
+    font-weight: bold;
+    padding: 8px;
+}
+
+
+/* ==========================================
+   6. HOME PAGE
+   ========================================== */
+
+/* Hero section */
+.home-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 35px;
+    margin-top: 30px;
+    background: var(--hero-gradient);
+    border-radius: 12px;
+}
+
+.home-hero-content {
+    flex: 1;
+}
+
+.home-hero-content h2 {
+    color: var(--heading);
+    font-size: 28px;
+}
+
+.home-hero-content p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* Support illustration */
+.home-hero-image img {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Submit Ticket button */
+.home-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 24px;
+    background: var(--button-bg);
+    color: var(--text-on-accent);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.home-button:hover {
+    background: var(--button-hover);
+}
+
+/* Three steps */
+.home-steps {
+    display: flex;
+    gap: 30px;
+    margin-top: 35px;
+}
+
+.home-steps > div {
+    flex: 1;
+}
+
+.home-steps h3 {
+    color: var(--heading);
+}
+
+
+/* ==========================================
+   7. REUSABLE ERROR DIALOG
+   ========================================== */
+
+.error-dialog {
+    box-sizing: border-box;
+    border: 2px solid var(--error-border);
+    border-radius: 10px;
+    padding: 25px;
+    width: min(400px, calc(100vw - 32px));
+    background: var(--surface-bg);
+    color: var(--text-primary);
+    box-shadow: var(--dialog-shadow);
+}
+
+/* Dark backdrop */
+.error-dialog::backdrop {
+    background: var(--dialog-backdrop);
+}
+
+/* Error title and icon */
+.error-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    color: var(--error-heading);
+}
+
+.error-icon {
+    font-size: 28px;
+}
+
+/* Error message */
+.error-dialog p {
+    margin: 20px 0;
+    line-height: 1.5;
+}
+
+/* OK button */
+.error-dialog button {
+    display: block;
+    margin-left: auto;
+    padding: 10px 25px;
+    background: var(--button-bg);
+    color: var(--text-on-accent);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.error-dialog button:hover {
+    background: var(--button-hover);
+}
+
+.error-dialog button:focus-visible {
+    outline: 3px solid var(--focus-outline);
+    outline-offset: 3px;
+}
+
+/* Opening animation */
+.error-dialog[open] {
+    animation: dialogAppear 0.2s ease-out;
+}
+
+@keyframes dialogAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   8. TICKET DETAIL PAGE
+   ========================================== */
+
+/* Ticket heading */
+.ticket-heading {
+    margin-bottom: 25px;
+}
+
+.ticket-breadcrumb {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.ticket-heading h1 {
+    margin: 0 0 15px 0;
+}
+
+/* Status and Priority badges */
+.ticket-badges {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.ticket-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Status colours */
+.ticket-badge.status-open {
+    background-color: var(--badge-neutral-bg);
+    color: var(--badge-neutral-text);
+}
+
+.ticket-badge.status-in-progress {
+    background-color: var(--badge-progress-bg);
+    color: var(--badge-progress-text);
+}
+
+.ticket-badge.status-resolved {
+    background-color: var(--badge-resolved-bg);
+    color: var(--badge-resolved-text);
+}
+
+/* Priority colours */
+.ticket-badge.priority-low {
+    background-color: var(--badge-neutral-bg);
+    color: var(--badge-neutral-text);
+}
+
+.ticket-badge.priority-high {
+    background-color: var(--badge-high-bg);
+    color: var(--badge-high-text);
+}
+
+/* Two-column layout */
+.ticket-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+/* Description panel */
+.ticket-main {
+    background-color: var(--surface-bg);
+    border: 1px solid var(--panel-border);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.ticket-description {
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* Ticket Details panel */
+.ticket-sidebar {
+    background-color: var(--surface-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.ticket-sidebar h2 {
+    font-size: 19px;
+    margin: 0 0 20px 0;
+}
+
+/* Ticket information fields */
+.ticket-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.ticket-field:last-child {
+    margin-bottom: 0;
+}
+
+.ticket-field-label {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.ticket-field-value {
+    overflow-wrap: anywhere;
+}
+
+/* Action buttons */
+.ticket-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.ticket-edit-button,
+.ticket-back-button {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.ticket-edit-button {
+    background-color: var(--button-bg);
+    color: var(--text-on-accent);
+}
+
+.ticket-edit-button:hover {
+    background-color: var(--button-hover);
+}
+
+.ticket-back-button {
+    background-color: var(--back-button-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+}
+
+.ticket-back-button:hover {
+    background-color: var(--back-button-hover);
+}
+
+
+/* ==========================================
+   9. RESPONSIVE LAYOUT
+   ========================================== */
+
+@media (max-width: 750px) {
+    /* Home page */
+    .home-hero,
+    .home-steps {
+        flex-direction: column;
+    }
+
+    .home-hero {
+        padding: 20px;
+    }
+
+    /* Ticket detail page */
+    .ticket-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .error-dialog[open] {
+        animation: none;
+    }
+}
+
+/* Navigation layout */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+/* Navigation links on the left */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Dark mode toggle on the right */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    flex-shrink: 0;
+    padding: 9px 13px;
+    background: var(--toggle-bg);
+    color: var(--text-on-accent);
+    border: 1px solid var(--toggle-border);
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: var(--toggle-hover);
+}

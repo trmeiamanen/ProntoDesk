@@ -5,12 +5,9 @@
 # - redirect and url_for send the user to another page
 
 from flask import Flask, render_template, request, redirect, url_for
-
-
-# Flask-SQLAlchemy lets us save and read data from the database using Python
-
 from flask_sqlalchemy import SQLAlchemy
-
+from init_db import initialize_if_missing
+from datetime import datetime
 
 # Create the web app
 
@@ -36,18 +33,32 @@ db = SQLAlchemy(app)
 # Each line below is one column in the table, like a column in a spreadsheet.
 
 class Ticket(db.Model):
-    id = db.Column(db.Integer, primary_key=True)            # Unique number for each ticket, given automatically
-    name = db.Column(db.String(100))                        # Customer's name (up to 100 characters)
-    email = db.Column(db.String(100))                       # Customer's email address
-    subject = db.Column(db.String(150))                     # Short title of the problem
-    description = db.Column(db.Text)                        # Full description of the problem (long text)
-    status = db.Column(db.String(20), default='Open')       # Open, In Progress or Resolved - starts as Open
+    __tablename__ = 'ticket'
+
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)   # Unique number for each ticket, given automatically
+    name = db.Column(db.String(100), nullable=False)                   # Customer's name (up to 100 characters)
+    email = db.Column(db.String(254), nullable=False)                  # Customer's email address
+    subject = db.Column(db.String(255), nullable=False)                # Short title of the problem
+    description = db.Column(db.Text, nullable=False)                   # Full description of the problem (long text)
+
+    status = db.Column(db.String(20), nullable=False, default='Open')  # Open, In Progress or Resolved - starts as Open
+    priority = db.Column(db.String(10), nullable=False, default='Low') # High or Low
+
+    created_at = db.Column(                                            # Ticket creation time
+        db.DateTime,
+        nullable=False,
+        default=datetime.now
+    )
+
+    resolved_at = db.Column(db.DateTime, nullable=True)                # Ticket resolution time
+
+   
 
 
-# Create the Ticket table in the database if it does not already exist.
-# Existing tickets are not deleted when the app restarts.
+# Create the Ticket table, and sample data, if it does not already exist.
+# If the Ticket table exists then do nothing.
 with app.app_context():
-    db.create_all()
+    initialize_if_missing()
 
 
 
@@ -75,7 +86,8 @@ def new_ticket():
             name=request.form['name'],
             email=request.form['email'],
             subject=request.form['subject'],
-            description=request.form['description']
+            description=request.form['description'],
+            priority=request.form['priority']
         )
                                                                 # Add the ticket to the database and save it
         db.session.add(ticket)
@@ -96,24 +108,44 @@ def new_ticket():
 # VIEW TICKETS
 # Shows the list of tickets. The user can filter the list using links
 # that add ?show=resolved or ?show=unresolved to the web address.
+# Pagination added. 10 tickets display by default, allowing the user to navigate the different page results.
+
+@app.route('/tickets')
 
 @app.route('/tickets')
 def list_tickets():
-                                                                        # Read the filter from the web address; if there isn't one, show all tickets
+    # Read the filter and page number from the web address
     show = request.args.get('show', 'all')
+    page = request.args.get('page', 1, type=int)
 
+    # Build the query based on the selected filter
     if show == 'resolved':
-                                                                        # Only tickets marked Resolved
-        tickets = Ticket.query.filter_by(status='Resolved').all()
+        # Only tickets marked Resolved
+        query = Ticket.query.filter_by(status='Resolved')
     elif show == 'unresolved':
-                                                                        # Every ticket that is not Resolved (Open and In Progress)
-        tickets = Ticket.query.filter(Ticket.status != 'Resolved').all()
+        # Every ticket that is not Resolved (Open and In Progress)
+        query = Ticket.query.filter(Ticket.status != 'Resolved')
     else:
-                                                                        # All tickets
-        tickets = Ticket.query.all()
-                                                                        # Send the tickets and the chosen filter to the page
-    return render_template('tickets.html', tickets=tickets, show=show)
+        # All tickets
+        query = Ticket.query
 
+    # Retrieve only 10 tickets per page, ordered by ID
+    pagination = query.order_by(Ticket.id).paginate(
+        page=page,
+        per_page=10,
+        error_out=False
+    )
+
+    # Get the tickets for the current page
+    tickets = pagination.items
+
+    # Send the tickets, selected filter and pagination to the HTML page
+    return render_template(
+        'tickets.html',
+        tickets=tickets,
+        show=show,
+        pagination=pagination
+    )
 
 
 
@@ -146,7 +178,15 @@ def edit_ticket(id):
         ticket.email = request.form['email']
         ticket.subject = request.form['subject']
         ticket.description = request.form['description']
-        ticket.status = request.form['status']
+        new_status = request.form['status']
+
+        if new_status == 'Resolved' and ticket.status != 'Resolved':
+            ticket.resolved_at = datetime.now()
+        elif new_status != 'Resolved':
+            ticket.resolved_at = None
+        ticket.status = new_status
+
+        ticket.priority = request.form['priority']
                                                                     # Save the changes (no db.session.add needed - the ticket is already in the database)
         db.session.commit()
                                                                     # Go back to the ticket's detail page to see the update

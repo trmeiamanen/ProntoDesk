@@ -1,93 +1,47 @@
-/* Whole page */
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #F0F3F5;
-    color: #333;
-}
-
-/* Menu bar */
-nav {
-    background: linear-gradient(90deg, #D70983, #94208C);
-    /*background-color: #2c3e50;*/
-    padding: 12px;
-    border-radius: 6px;
-    margin-bottom: 20px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-right: 10px;
-}
-
-nav a:hover {
-    text-decoration: underline;
-}
-
-/* Headings */
-h1 {
-    color: #94208C;
-}
-
-/* */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: white;
-}
-
-th, td {
-    border: 1px solid #ccc;
-    padding: 10px;
-    text-align: left;
-}
-
-th {
-    background-color: #D70983;
-    color: white;
-}
-
-tr:nth-child(even) {
-    background-color: #FCEAF4;
-
-}
-
-/*  */
-input, textarea, select {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box;
-    font-family: inherit;
-}
-
-button {
-    background-color: #D70983;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #94208C;
-}
-
-
-#counter {
-    font-size: 0.9em;
-    color: #777;
-    margin-top: 4px;
-}
-
-/* Filter links on the tickets page */
-.filters a.active {
-    font-weight: bold;
-    text-decoration: none;
-    color: #D70983;
+/* ProntoDesk - Light mode colours only. */
+:root {
+    --page-bg: #F0F3F5;
+    --text-primary: #333;
+    --heading: #94208C;
+    --nav-gradient: linear-gradient(90deg, #D70983, #94208C);
+    --text-on-accent: white;
+    --nav-hover: rgba(255, 255, 255, 0.15);
+    --nav-active: rgba(0, 0, 0, 0.25);
+    --nav-active-underline: white;
+    --surface-bg: white;
+    --border-default: #ccc;
+    --button-bg: #D70983;
+    --table-stripe: #FCEAF4;
+    --button-hover: #94208C;
+    --text-muted: #777;
+    --error-border: #dc3545;
+    --input-error-bg: #fff0f0;
+    --input-error-shadow: 0 0 5px rgba(220, 53, 69, 0.3);
+    --error-focus-outline: #dc3545;
+    --accent-text: #D70983;
+    --pagination-bg: #c00088;
+    --pagination-hover: #8f006b;
+    --pagination-disabled: #999;
+    --hero-gradient: linear-gradient(120deg, #ffffff, #f8e8f5);
+    --dialog-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    --dialog-backdrop: rgba(0, 0, 0, 0.45);
+    --error-heading: #c62828;
+    --focus-outline: #94208C;
+    --badge-neutral-bg: #e3e8ee;
+    --badge-neutral-text: #42526e;
+    --badge-progress-bg: #fff2cc;
+    --badge-progress-text: #805b00;
+    --badge-resolved-bg: #d9f2e3;
+    --badge-resolved-text: #176b3a;
+    --badge-high-bg: #fce0e0;
+    --badge-high-text: #b42318;
+    --panel-border: #dddddd;
+    --back-button-bg: #f0f1f3;
+    --back-button-hover: #e3e5e8;
+    --toggle-bg: rgba(0, 0, 0, 0.2);
+    --toggle-border: rgba(255, 255, 255, 0.35);
+    --toggle-hover: rgba(0, 0, 0, 0.35);
+    --input-bg: white;
+    --ticket-link: #0000ee;
+    --input-text: #333;
 }

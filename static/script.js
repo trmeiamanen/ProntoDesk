@@ -8,49 +8,89 @@ const counter = document.getElementById('counter');
 // Only run if both are on this page
 if (box && counter) {
 
-    // Update the counter text
     function updateCounter() {
         const length = box.value.length;
         counter.textContent = length + ' / 500';
 
-        // Turn the counter red when close to the limit
-        if (length >= 450) {
-            counter.style.color = 'red';
-        } else {
-            counter.style.color = '';
-        }
+        // Turn red when approaching the limit
+        counter.style.color = length >= 450 ? 'red' : '';
     }
 
-    // Run it every time the user types
     box.addEventListener('input', updateCounter);
 
-    // Run it once when the page loads (shows the right count on the edit page)
+    // Initialize counter when opening an existing ticket
     updateCounter();
+}
 
 
+/* ==========================================
+   Email validation
+   ========================================== */
 
-    // ---- Email validation ----
 const form = document.querySelector('form');
 const emailBox = document.getElementById('email');
 
-// Only run if this page has a form with an email box
 if (form && emailBox) {
 
+    // Remove the error highlight when the user edits the email
+    emailBox.addEventListener('input', function () {
+        emailBox.classList.remove('input-error');
+        emailBox.removeAttribute('aria-invalid');
+    });
+
     form.addEventListener('submit', function (event) {
+
         const email = emailBox.value.trim();
-        const atPosition = email.indexOf('@');
-        const dotPosition = email.lastIndexOf('.');
 
-        // Rules: an @ that isn't first, and a . somewhere after the @ that isn't last
-        const isValid = atPosition > 0 &&
-                        dotPosition > atPosition + 1 &&
-                        dotPosition < email.length - 1;
+        // Require a conventional email format:
+        // name@domain.extension
+        const emailPattern = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 
-        if (!isValid) {
-            event.preventDefault();   // stop the form being sent
-            alert('Please enter a valid email address, e.g. name@example.com');
-            emailBox.focus();         // put the cursor back in the email box
+        if (!emailPattern.test(email)) {
+            event.preventDefault();
+
+            // Highlight the email textbox
+            emailBox.classList.add('input-error');
+            emailBox.setAttribute('aria-invalid', 'true');
+
+            showError(
+                'Please enter a valid email address, e.g. name@example.com.',
+                'Invalid email address'
+            );
         }
     });
 }
+
+
+/* ==========================================
+   Reusable error dialog
+   ========================================== */
+
+function showError(message, title = 'Error') {
+    const dialog = document.getElementById('errorDialog');
+
+    if (!dialog) {
+        console.error('Error dialog not found:', message);
+        return;
+    }
+
+    document.getElementById('errorTitle').textContent = title;
+    document.getElementById('errorMessage').textContent = message;
+
+    dialog.showModal();
+}
+
+// Close the error dialog
+const errorDialog = document.getElementById('errorDialog');
+const closeErrorButton = document.getElementById('closeErrorDialog');
+
+if (errorDialog && closeErrorButton) {
+    closeErrorButton.addEventListener('click', function () {
+        errorDialog.close();
+
+        // Return to the invalid email field
+        if (emailBox && emailBox.classList.contains('input-error')) {
+            emailBox.focus();
+        }
+    });
 }

@@ -4,33 +4,50 @@
     <meta charset="UTF-8">
     <title>Submit a Ticket</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+
+    <!-- Common styling: layout, sizing and formatting -->
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style_common.css') }}">
+
+    <!-- Selected colour theme -->
+    <link id="themeStylesheet"
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+      data-light-url="{{ url_for('static', filename='style.css') }}"
+      data-dark-url="{{ url_for('static', filename='style_dark.css') }}">
+
+    <!-- Theme switcher -->
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
     
-</body>
+</head>
+
 <body>
-    <nav>
-        <a href="/">Helpdesk</a> |
-        <a href="/new">Submit Ticket</a> |
-        <a href="/tickets">View tickets</a>
-    </nav>
+    {% include 'navbar.html' %}
 
     <h1>Submit a Support Ticket</h1>
 
     <form method="POST">
         <label for="name">Name</label><br>
-        <input type="text" id="name" name="name" required><br><br>
+        <input type="text" id="name" name="name" maxlength="100" required><br><br>
 
         <label for="email">Email</label><br>
-        <input type="text" id="email" name="email" required><br><br>
+        <input type="text" id="email" name="email" maxlength="254" required><br><br>
 
         <label for="subject">Subject</label><br>
-        <input type="text" id="subject" name="subject" maxlength="150" required><br><br>
+        <input type="text" id="subject" name="subject" maxlength="255" required><br><br>
 
         <label for="description">Description</label><br>
         <textarea id="description" name="description" rows="6" maxlength="500" required></textarea><br>
         <p id="counter">0 / 500</p>
 
+        <label for="priority">Priority</label><br>
+        <select id="priority" name="priority" required> 
+            <option value="Low" selected>Low</option><option value="High">High</option>
+        </select><br><br>
+
         <button type="submit">Submit ticket</button>
+
+        {% include 'error.html' %}
     </form>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>

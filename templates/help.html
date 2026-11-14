@@ -2,25 +2,71 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Customer Support</title>
+    <title>Home - ProntoDesk</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Common styling: layout, sizing and formatting -->
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style_common.css') }}">
+
+    <!-- Selected colour theme -->
+    <link id="themeStylesheet"
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+      data-light-url="{{ url_for('static', filename='style.css') }}"
+      data-dark-url="{{ url_for('static', filename='style_dark.css') }}">
+
+    <!-- Theme switcher -->
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+
 </head>
 <body>
-    <nav>
-        <a href="/">Helpdesk</a> |
-        <a href="/new">Submit Ticket</a> |
-        <a href="/tickets">View tickets</a>
-    </nav>
+    {% include 'navbar.html' %}
 
-    <h1>Customer Support Service</h1>
+    <h1>Welcome to ProntoDesk</h1>
+    <p>Your support portal for questions, issues and requests.</p>
 
-    <p>Having a problem with one of our products or services? Submit a support
-    ticket and our team will look into it.</p>
+    <section class="home-hero">
+        <div class="home-hero-content">
+            <h2>Need help or experiencing an issue?</h2>
 
-    <p>Tell us your name, email, a short subject and a description of the issue.
-    You can check the list of tickets at any time to see whether yours is
-    open, in progress or resolved.</p>
+            <p>
+                Open a support ticket via ProntoDesk and our team
+                will look into it as soon as possible.
+            </p>
 
-    <a href="/new">Submit a ticket</a>
+            <p>
+                You can track your request and check its status
+                at any time.
+            </p>
+
+            <a href="{{ url_for('new_ticket') }}" class="home-button">
+                + Submit a Ticket
+            </a>
+        </div>
+
+        <div class="home-hero-image">
+            <img src="{{ url_for('static', filename='support-illustration.png') }}"
+                 alt="ProntoDesk customer support illustration">
+        </div>
+    </section>
+
+    <section class="home-steps">
+        <div>
+            <h3>1. Open a ticket</h3>
+            <p>Describe your issue and submit a support request.</p>
+        </div>
+
+        <div>
+            <h3>2. Track your request</h3>
+            <p>Check whether your ticket is Open, In Progress or Resolved.</p>
+        </div>
+
+        <div>
+            <h3>3. Get a resolution</h3>
+            <p>Our support team reviews and updates your ticket.</p>
+        </div>
+    </section>
+
 </body>
 </html>

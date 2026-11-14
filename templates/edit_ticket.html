@@ -4,31 +4,49 @@
     <meta charset="UTF-8">
     <title>Edit Ticket #{{ ticket.id }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Common styling: layout, sizing and formatting -->
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style_common.css') }}">
+
+    <!-- Selected colour theme -->
+    <link id="themeStylesheet"
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+      data-light-url="{{ url_for('static', filename='style.css') }}"
+      data-dark-url="{{ url_for('static', filename='style_dark.css') }}">
+
+    <!-- Theme switcher -->
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+    
 </head>
     
 </body>
 <body>
-    <nav>
-        <a href="/">Helpdesk</a> |
-        <a href="/new">Submit Ticket</a> |
-        <a href="/tickets">View tickets</a>
+    {% include 'navbar.html' %}
     </nav>
 
     <h1>Edit Ticket #{{ ticket.id }}</h1>
 
     <form method="POST">
         <label for="name">Name</label><br>
-        <input type="text" id="name" name="name" value="{{ ticket.name }}" required><br><br>
+        <input type="text" id="name" name="name" value="{{ ticket.name }}" maxlength="100" required><br><br>
 
         <label for="email">Email</label><br>
-        <input type="text" id="email" name="email" value="{{ ticket.email }}" required><br><br>
+        <input type="text" id="email" name="email" value="{{ ticket.email }}" maxlength="254" required><br><br>
 
         <label for="subject">Subject</label><br>
-        <input type="text" id="subject" name="subject" value="{{ ticket.subject }}" maxlength="150" required><br><br>
+        <input type="text" id="subject" name="subject" value="{{ ticket.subject }}" maxlength="255" required><br><br>
 
         <label for="description">Description</label><br>
         <textarea id="description" name="description" rows="6" maxlength="500" required>{{ ticket.description }}</textarea><br>
         <p id="counter">0 / 500</p>
+
+        <label for="priority">Priority</label><br>
+        <select id="priority" name="priority">
+            <option value="Low" {% if ticket.priority == 'Low' %}selected{% endif %}>Low</option>
+            <option value="High" {% if ticket.priority == 'High' %}selected{% endif %}>High</option>
+        </select><br><br>
 
         <label for="status">Status</label><br>
         <select id="status" name="status">
@@ -39,6 +57,8 @@
 
         <button type="submit">Save changes</button>
         <a href="/ticket/{{ ticket.id }}">Cancel</a>
+
+        {% include 'error.html' %}
     </form>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
