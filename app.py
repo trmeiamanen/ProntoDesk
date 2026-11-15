@@ -52,16 +52,6 @@ class Ticket(db.Model):
 
     resolved_at = db.Column(db.DateTime, nullable=True)                # Ticket resolution time
 
-   
-
-
-# Create the Ticket table, and sample data, if it does not already exist.
-# If the Ticket table exists then do nothing.
-with app.app_context():
-    initialize_if_missing()
-
-
-
 
 ####################
 # HELP PAGE 
@@ -202,4 +192,8 @@ def edit_ticket(id):
 # debug=True shows helpful error messages and reloads the app when code is saved
 
 if __name__ == '__main__':
+    # Create the Ticket table, and sample data, if it does not already exist.
+    # If the Ticket table exists then do nothing.
+    with app.app_context():
+        initialize_if_missing()
     app.run(debug=True)
