@@ -64,6 +64,11 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertIn("Resolved ticket", body)
         self.assertNotIn("Open ticket", body)
 
+    def test_missing_ticket_returns_404(self):
+        response = self.client.get("/ticket/999999")
+
+        self.assertEqual(response.status_code, 404)
+
     
 
 if __name__ == "__main__":
