@@ -28,6 +28,19 @@ class ProntoDeskTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
 
+    def add_ticket(self, subject, status="Open"):
+        ticket = Ticket(
+            name="Test Customer",
+            email="customer@example.com",
+            subject=subject,
+            description="A test description.",
+            status=status,
+            priority="Low",
+        )
+        db.session.add(ticket)
+        db.session.flush()
+        return ticket
+
 
 
 if __name__ == "__main__":
