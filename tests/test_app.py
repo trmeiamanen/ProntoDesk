@@ -103,7 +103,26 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertEqual(updated_ticket.description, "Updated description.")
         self.assertEqual(updated_ticket.status, "Resolved")
 
-    
+    def test_resolving_ticket_sets_resolved_at(self):
+        ticket = self.add_ticket("Ticket to resolve")
+
+        response = self.client.post(
+        f"/ticket/{ticket.id}/edit",
+        data={
+            "name": ticket.name,
+            "email": ticket.email,
+            "subject": ticket.subject,
+            "description": ticket.description,
+            "status": "Resolved",
+            "priority": ticket.priority,
+        },
+    )
+
+        self.assertEqual(response.status_code, 302)
+
+        updated_ticket = db.session.get(Ticket, ticket.id)
+        self.assertEqual(updated_ticket.status, "Resolved")
+        self.assertIsNotNone(updated_ticket.resolved_at)
 
 if __name__ == "__main__":
     unittest.main()
