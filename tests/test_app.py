@@ -53,5 +53,18 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertIsNotNone(ticket)
         self.assertEqual(ticket.status, "Open")
 
+    def test_resolved_filter_shows_only_resolved_tickets(self):
+        self.add_ticket("Resolved ticket", status="Resolved")
+        self.add_ticket("Open ticket", status="Open")
+
+        response = self.client.get("/tickets?show=resolved")
+        body = response.get_data(as_text=True)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Resolved ticket", body)
+        self.assertNotIn("Open ticket", body)
+
+    
+
 if __name__ == "__main__":
     unittest.main()
