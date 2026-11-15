@@ -41,7 +41,17 @@ class ProntoDeskTests(unittest.TestCase):
         db.session.flush()
         return ticket
 
+    def test_new_ticket_page_loads(self):
+        response = self.client.get("/new")
 
+        self.assertEqual(response.status_code, 200)
+
+    def test_submitting_ticket(self):
+        self.assertEqual(Ticket.query.count(), 0)
+        self.add_ticket("Login issue")
+        ticket = Ticket.query.filter_by(subject="Login issue").first()
+        self.assertIsNotNone(ticket)
+        self.assertEqual(ticket.status, "Open")
 
 if __name__ == "__main__":
     unittest.main()
