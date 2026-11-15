@@ -64,6 +64,19 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertIn("Resolved ticket", body)
         self.assertNotIn("Open ticket", body)
 
+    def test_unresolved_filter_shows_open_and_in_progress_tickets(self):
+        self.add_ticket("Open ticket")
+        self.add_ticket("In progress ticket", status="In Progress")
+        self.add_ticket("Resolved ticket", status="Resolved")
+
+        response = self.client.get("/tickets?show=unresolved")
+        body = response.get_data(as_text=True)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Open ticket", body)
+        self.assertIn("In progress ticket", body)
+        self.assertNotIn("Resolved ticket", body)
+
     def test_missing_ticket_returns_404(self):
         response = self.client.get("/ticket/999999")
 
