@@ -120,6 +120,17 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertEqual(updated_ticket.description, "Updated description.")
         self.assertEqual(updated_ticket.status, "Resolved")
 
+    def test_edit_ticket_presents_form_with_current_details(self):
+        ticket = self.add_ticket("Edit Test Ticket")
+    
+        response = self.client.get(f"/ticket/{ticket.id}/edit")
+        body = response.get_data(as_text=True)
+        assert f'value="{ticket.name}"' in body
+        assert f'value="{ticket.email}"' in body
+        assert f'value="{ticket.subject}"' in body
+        assert f'>{ticket.description}<' in body
+        assert f'selected>{ticket.status}<' in body
+
     def test_resolving_ticket_sets_resolved_at(self):
         ticket = self.add_ticket("Ticket to resolve")
 
