@@ -53,6 +53,23 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertIsNotNone(ticket)
         self.assertEqual(ticket.status, "Open")
 
+    def test_ticket_not_created_when_description_is_missing(self):
+        subject = "Incomplete ticket"
+
+        response = self.client.post("/new",
+            data={
+                "name": "Test Customer",
+                "email": "customer@example.com",
+                "subject": subject,
+                #"description" is missing,
+                "status": "Resolved",
+                "priority": "High",
+            },
+        )
+
+        assert response.status_code == 400
+        assert Ticket.query.filter_by(subject=subject).first() is None
+
     def test_resolved_filter_shows_only_resolved_tickets(self):
         self.add_ticket("Resolved ticket", status="Resolved")
         self.add_ticket("Open ticket", status="Open")
