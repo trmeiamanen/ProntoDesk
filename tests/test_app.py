@@ -198,6 +198,7 @@ class ProntoDeskTests(unittest.TestCase):
         ticket = self.add_ticket("Reopen test", status="Resolved")
         ticket.resolved_at = datetime.now()
         db.session.flush()
+        self.assertIsNotNone(ticket.resolved_at)
 
         response = self.client.post(
             f"/ticket/{ticket.id}/edit",
