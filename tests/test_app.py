@@ -156,5 +156,13 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertEqual(updated_ticket.status, "Resolved")
         self.assertIsNotNone(updated_ticket.resolved_at)
 
+    def test_ticket_detail_page_shows_ticket(self):
+        ticket = self.add_ticket("Detail page test")
+
+        response = self.client.get(f"/ticket/{ticket.id}")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Detail page test", response.get_data(as_text=True))
+
 if __name__ == "__main__":
     unittest.main()
