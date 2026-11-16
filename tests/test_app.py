@@ -164,5 +164,15 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("Detail page test", response.get_data(as_text=True))
 
+    def test_ticket_list_pagination_shows_next_page(self):
+        for number in range(1, 12):
+            self.add_ticket(f"Pagination ticket {number}")
+
+        response = self.client.get("/tickets?page=2")
+        body = response.get_data(as_text=True)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Pagination ticket 11", body)
+
 if __name__ == "__main__":
     unittest.main()
