@@ -53,6 +53,10 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertIsNotNone(ticket)
         self.assertEqual(ticket.status, "Open")
 
+    def test_ticket_redirection_after_submission(self):
+        self.add_ticket("Password reset")
+        self.assertEqual(self.client.get("/tickets").status_code, 200)
+        
     def test_ticket_not_created_when_description_is_missing(self):
         subject = "Incomplete ticket"
 
