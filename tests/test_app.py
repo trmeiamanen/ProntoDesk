@@ -1,6 +1,7 @@
 import unittest
 
 from app import app, db, Ticket
+from datetime import datetime
 
 class ProntoDeskTests(unittest.TestCase):
     @classmethod
@@ -48,13 +49,32 @@ class ProntoDeskTests(unittest.TestCase):
 
     def test_submitting_ticket(self):
         self.assertEqual(Ticket.query.count(), 0)
-        self.add_ticket("Login issue")
+
+        response = self.client.post("/new",
+            data={
+            "name": "Test Customer",
+            "email": "customer@example.com",
+            "subject": "Login issue",
+            "description": "I cannot log in.",
+            "priority": "High",
+            },
+    
+        )
         ticket = Ticket.query.filter_by(subject="Login issue").first()
         self.assertIsNotNone(ticket)
         self.assertEqual(ticket.status, "Open")
 
     def test_ticket_redirection_after_submission(self):
-        self.add_ticket("Password reset")
+        response = self.client.post("/new",
+            data={
+                "name": "Test Customer",
+                "email": "customer@example.com",
+                "subject": "Login issue",
+                "description": "I cannot log in.",
+                "priority": "High",
+            },
+        )
+        
         self.assertEqual(self.client.get("/tickets").status_code, 200)
         
     def test_ticket_not_created_when_description_is_missing(self):
@@ -173,6 +193,28 @@ class ProntoDeskTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertIn("Pagination ticket 11", body)
+
+    def test_reopening_resolved_ticket_clears_resolved_at(self):
+        ticket = self.add_ticket("Reopen test", status="Resolved")
+        ticket.resolved_at = datetime.now()
+        db.session.flush()
+
+        response = self.client.post(
+            f"/ticket/{ticket.id}/edit",
+            data={
+            "name": ticket.name,
+            "email": ticket.email,
+            "subject": ticket.subject,
+            "description": ticket.description,
+            "status": "Open",
+            "priority": ticket.priority,
+            },
+        )
+    
+        self.assertEqual(response.status_code, 302)
+        updated_ticket = db.session.get(Ticket, ticket.id)
+        self.assertIsNone(updated_ticket.resolved_at)
+
 
 if __name__ == "__main__":
     unittest.main()
