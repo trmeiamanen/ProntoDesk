@@ -74,7 +74,7 @@ class ProntoDeskTests(unittest.TestCase):
                 "priority": "High",
             },
         )
-        
+
         self.assertEqual(self.client.get("/tickets").status_code, 200)
         
     def test_ticket_not_created_when_description_is_missing(self):
@@ -194,7 +194,7 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("Pagination ticket 11", body)
 
-    def test_reopening_resolved_ticket_clears_resolved_at(self):
+    def test_editing_resolved_ticket_clears_resolved_at_and_updates_status(self):
         ticket = self.add_ticket("Reopen test", status="Resolved")
         ticket.resolved_at = datetime.now()
         db.session.flush()
@@ -206,7 +206,7 @@ class ProntoDeskTests(unittest.TestCase):
             "email": ticket.email,
             "subject": ticket.subject,
             "description": ticket.description,
-            "status": "Open",
+            "status": "In Progress",
             "priority": ticket.priority,
             },
         )
@@ -214,6 +214,8 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertEqual(response.status_code, 302)
         updated_ticket = db.session.get(Ticket, ticket.id)
         self.assertIsNone(updated_ticket.resolved_at)
+        self.assertEqual(updated_ticket.status, "In Progress")
+    
 
 
 if __name__ == "__main__":
