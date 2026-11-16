@@ -207,7 +207,7 @@ class ProntoDeskTests(unittest.TestCase):
             "email": ticket.email,
             "subject": ticket.subject,
             "description": ticket.description,
-            "status": "In Progress",
+            "status": "Open",
             "priority": ticket.priority,
             },
         )
@@ -215,7 +215,7 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertEqual(response.status_code, 302)
         updated_ticket = db.session.get(Ticket, ticket.id)
         self.assertIsNone(updated_ticket.resolved_at)
-        self.assertEqual(updated_ticket.status, "In Progress")
+        self.assertEqual(updated_ticket.status, "Open")
     
 
 
