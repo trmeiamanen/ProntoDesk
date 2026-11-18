@@ -161,6 +161,15 @@ input.input-error:focus {
     color: var(--accent-text);
 }
 
+/* Ticket subject search */
+.ticket-search-form {
+    margin-bottom: 24px;
+}
+
+.ticket-search-input {
+    max-width: 400px;
+}
+
 /* Pagination */
 .pagination {
     display: flex;
