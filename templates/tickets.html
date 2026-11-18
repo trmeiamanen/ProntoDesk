@@ -35,7 +35,9 @@
             <input class="ticket-search-input" type="search" id="search" name="search" value="{{ search }}" placeholder="Enter subject keywords">
             <input type="hidden" name="show" value="{{ show }}">
             <button type="submit">Search</button>
+            {% if 'search' in request.args %}
             <a href="{{ url_for('list_tickets', show=show) }}">Clear</a>
+            {% endif %}
         </form>
     </div>
     {% if tickets %}
