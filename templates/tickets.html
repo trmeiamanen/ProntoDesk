@@ -1,35 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>All Tickets</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
     <!-- Common styling: layout, sizing and formatting -->
-    <link rel="stylesheet"
-      href="{{ url_for('static', filename='style_common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_common.css') }}">
 
     <!-- Selected colour theme -->
-    <link id="themeStylesheet"
-      rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}"
-      data-light-url="{{ url_for('static', filename='style.css') }}"
-      data-dark-url="{{ url_for('static', filename='style_dark.css') }}">
+    <link id="themeStylesheet" rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"
+        data-light-url="{{ url_for('static', filename='style.css') }}"
+        data-dark-url="{{ url_for('static', filename='style_dark.css') }}">
 
     <!-- Theme switcher -->
     <script src="{{ url_for('static', filename='theme.js') }}"></script>
 
 </head>
+
 <body>
     {% include 'navbar.html' %}
 
     <h1>Submitted Tickets</h1>
-        <p class="filters">
-    Show:
-            <a href="/tickets" {% if show == 'all' %}class="active"{% endif %}>All</a> |
-            <a href="/tickets?show=unresolved" {% if show == 'unresolved' %}class="active"{% endif %}>Unresolved</a> |
-            <a href="/tickets?show=resolved" {% if show == 'resolved' %}class="active"{% endif %}>Resolved</a>
-        </p>
+    <p class="filters">
+        Show:
+        <a href="/tickets" {% if show=='all' %}class="active" {% endif %}>All</a> |
+        <a href="/tickets?show=unresolved" {% if show=='unresolved' %}class="active" {% endif %}>Unresolved</a> |
+        <a href="/tickets?show=resolved" {% if show=='resolved' %}class="active" {% endif %}>Resolved</a>
+    </p>
+    <div>
+        <form class="ticket-search-form" method="get" action="{{ url_for('list_tickets') }}">
+            <label for="search">Search by subject</label>
+            <input class="ticket-search-input" type="search" id="search" name="search" value="{{ search }}" placeholder="Enter subject keywords">
+            <input type="hidden" name="show" value="{{ show }}">
+            <button type="submit">Search</button>
+            <a href="{{ url_for('list_tickets', show=show) }}">Clear</a>
+        </form>
+    </div>
     {% if tickets %}
 
     <div class="table-container">
@@ -49,13 +57,13 @@
                 <td>{{ t.name }}</td>
                 <td><a href="/ticket/{{ t.id }}">{{ t.subject }}</a></td>
                 <td>{{ t.status }}</td>
-                            <td>{{ t.priority }}</td>
+                <td>{{ t.priority }}</td>
                 <td>{{ t.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
                 <td>
                     {% if t.resolved_at %}
-                        {{ t.resolved_at.strftime('%Y-%m-%d %H:%M') }}
+                    {{ t.resolved_at.strftime('%Y-%m-%d %H:%M') }}
                     {% else %}
-                        —
+                    —
                     {% endif %}
                 </td>
             </tr>
@@ -73,16 +81,16 @@
 
         <!-- First page -->
         {% if pagination.has_prev %}
-            <a href="{{ url_for('list_tickets', show=show, page=1) }}">« First</a>
+        <a href="{{ url_for('list_tickets', show=show, page=1, search=search) }}">« First</a>
         {% else %}
-            <span class="disabled">« First</span>
+        <span class="disabled">« First</span>
         {% endif %}
 
         <!-- Previous page -->
         {% if pagination.has_prev %}
-            <a href="{{ url_for('list_tickets', show=show, page=pagination.prev_num) }}">‹ Previous</a>
+        <a href="{{ url_for('list_tickets', show=show, page=pagination.prev_num, search=search) }}">‹ Previous</a>
         {% else %}
-            <span class="disabled">‹ Previous</span>
+        <span class="disabled">‹ Previous</span>
         {% endif %}
 
         <!-- Current page -->
@@ -92,20 +100,21 @@
 
         <!-- Next page -->
         {% if pagination.has_next %}
-            <a href="{{ url_for('list_tickets', show=show, page=pagination.next_num) }}">Next ›</a>
+        <a href="{{ url_for('list_tickets', show=show, page=pagination.next_num, search=search) }}">Next ›</a>
         {% else %}
-            <span class="disabled">Next ›</span>
+        <span class="disabled">Next ›</span>
         {% endif %}
 
         <!-- Last page -->
         {% if pagination.has_next %}
-            <a href="{{ url_for('list_tickets', show=show, page=pagination.pages) }}">Last »</a>
+        <a href="{{ url_for('list_tickets', show=show, page=pagination.pages, search=search) }}">Last »</a>
         {% else %}
-            <span class="disabled">Last »</span>
+        <span class="disabled">Last »</span>
         {% endif %}
 
     </div>
     {% endif %}
 
 </body>
+
 </html>
