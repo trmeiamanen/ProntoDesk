@@ -53,9 +53,23 @@
             <!-- Left: Description and actions -->
             <section class="ticket-main">
 
-                <h2>Description</h2>
+                <h2>Query</h2>
 
-                <div class="ticket-description">{{ ticket.description }}</div>
+                <div class="ticket-description">{{ query_description }}</div>
+
+                {% if description_updates %}
+                <section class="description-history">
+                    <h2>Updates</h2>
+                    <ol>
+                        {% for version in description_updates %}
+                        <li>
+                            <time>{{ version.changed_at }}</time>
+                            <p class="ticket-description">{{ version.description }}</p>
+                        </li>
+                        {% endfor %}
+                    </ol>
+                </section>
+                {% endif %}
 
                 <div class="ticket-actions">
                     <a class="ticket-edit-button"
