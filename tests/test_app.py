@@ -184,15 +184,22 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("Detail page test", response.get_data(as_text=True))
 
-    def test_ticket_list_pagination_shows_next_page(self):
+    def test_ticket_list_pagination_sorts_newest_first(self):
         for number in range(1, 12):
-            self.add_ticket(f"Pagination ticket {number}")
+            ticket = self.add_ticket(f"Pagination ticket {number}")
+            ticket.created_at = datetime(2026, 1, number)
 
-        response = self.client.get("/tickets?page=2")
-        body = response.get_data(as_text=True)
+        first_page = self.client.get("/tickets?page=1")
+        first_page_body = first_page.get_data(as_text=True)
+        second_page = self.client.get("/tickets?page=2")
+        second_page_body = second_page.get_data(as_text=True)
 
-        self.assertEqual(response.status_code, 200)
-        self.assertIn("Pagination ticket 11", body)
+        self.assertEqual(first_page.status_code, 200)
+        self.assertIn("Pagination ticket 11", first_page_body)
+        self.assertNotIn(">Pagination ticket 1</a>", first_page_body)
+        self.assertEqual(second_page.status_code, 200)
+        self.assertIn(">Pagination ticket 1</a>", second_page_body)
+        self.assertNotIn("Pagination ticket 11", second_page_body)
 
     def test_editing_resolved_ticket_clears_resolved_at_and_updates_status(self):
         ticket = self.add_ticket("Reopen test", status="Resolved")
