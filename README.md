@@ -46,7 +46,7 @@ cd ProntoDesk
 **2. Install the dependencies**
 
 ```bash
-pip install flask flask-sqlalchemy
+pip install -r requirements.txt
 ```
 
 **3. Start the application**
@@ -72,6 +72,14 @@ Type `RESET` when prompted.
 **Warning:** This deletes all existing tickets and recreates the table with the latest structure.
 
 The SQLite database (`instance/tickets.db`) is stored locally and excluded from Git version control.
+
+## Testing
+
+To run unit tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## Project Information
 
