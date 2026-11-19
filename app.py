@@ -130,7 +130,7 @@ def list_tickets():
         query = Ticket.query
 
     # Retrieve only 10 tickets per page, ordered by ID
-    pagination = query.order_by(Ticket.id).paginate(
+    pagination = query.order_by(Ticket.created_at.desc(), Ticket.id.desc()).paginate(
         page=page,
         per_page=10,
         error_out=False
