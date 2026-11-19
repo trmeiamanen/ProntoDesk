@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from app import app, db, Ticket
@@ -154,6 +155,43 @@ class ProntoDeskTests(unittest.TestCase):
         updated_ticket = db.session.get(Ticket, ticket.id)
         self.assertEqual(updated_ticket.description, "Updated description.")
         self.assertEqual(updated_ticket.status, "Resolved")
+
+    def test_description_change_is_saved_and_shown_as_update(self):
+        original_description = "I cannot accesss moodle."
+        updated_description = "You should now have access to moodle."
+        ticket = self.add_ticket("Description history test")
+        ticket.description = original_description
+        db.session.flush()
+
+        response = self.client.post(
+            f"/ticket/{ticket.id}/edit",
+            data={
+                "name": ticket.name,
+                "email": ticket.email,
+                "subject": ticket.subject,
+                "description": updated_description,
+                "status": ticket.status,
+                "priority": ticket.priority,
+            },
+            follow_redirects=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        body = response.get_data(as_text=True)
+        self.assertLess(body.index("<h2>Query</h2>"), body.index(original_description))
+        self.assertLess(
+            body.index(original_description),
+            body.index("<h2>Updates</h2>")
+        )
+        self.assertLess(
+            body.index("<h2>Updates</h2>"),
+            body.index(updated_description)
+        )
+
+        history = json.loads(ticket.description_history)
+        self.assertEqual(len(history), 1)
+        self.assertEqual(history[0]["description"], original_description)
+        self.assertIn("changed_at", history[0])
 
     def test_edit_ticket_presents_form_with_current_details(self):
         ticket = self.add_ticket("Edit Test Ticket")
