@@ -119,6 +119,7 @@ def list_tickets():
     # Read the filter and page number from the web address
     show = request.args.get('show', 'all')
     page = request.args.get('page', 1, type=int)
+    search = request.args.get('search', '').strip()
 
     # Build the query based on the selected filter
     if show == 'resolved':
@@ -130,6 +131,10 @@ def list_tickets():
     else:
         # All tickets
         query = Ticket.query
+    
+    # If a search query is provided, filter the tickets by subject
+    if search:
+        query = query.filter(Ticket.subject.ilike(f'%{search}%'))
 
     # Retrieve only 10 tickets per page, ordered by ID
     pagination = query.order_by(Ticket.created_at.desc(), Ticket.id.desc()).paginate(
@@ -145,7 +150,8 @@ def list_tickets():
         'tickets.html',
         tickets=tickets,
         show=show,
-        pagination=pagination
+        pagination=pagination,
+        search=search
     )
 
 
