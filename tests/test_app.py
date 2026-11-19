@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from app import app, db, Ticket
@@ -118,6 +119,17 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertIn("In progress ticket", body)
         self.assertNotIn("Resolved ticket", body)
 
+    def test_search_filters_tickets_by_subject_keyword(self):
+        self.add_ticket("Cannot reset password")
+        self.add_ticket("Invoice question")
+
+        response = self.client.get("/tickets?search=PASSWORD")
+        body = response.get_data(as_text=True)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Cannot reset password", body)
+        self.assertNotIn("Invoice question", body)
+
     def test_missing_ticket_returns_404(self):
         response = self.client.get("/ticket/999999")
 
@@ -143,6 +155,43 @@ class ProntoDeskTests(unittest.TestCase):
         updated_ticket = db.session.get(Ticket, ticket.id)
         self.assertEqual(updated_ticket.description, "Updated description.")
         self.assertEqual(updated_ticket.status, "Resolved")
+
+    def test_description_change_is_saved_and_shown_as_update(self):
+        original_description = "I cannot accesss moodle."
+        updated_description = "You should now have access to moodle."
+        ticket = self.add_ticket("Description history test")
+        ticket.description = original_description
+        db.session.flush()
+
+        response = self.client.post(
+            f"/ticket/{ticket.id}/edit",
+            data={
+                "name": ticket.name,
+                "email": ticket.email,
+                "subject": ticket.subject,
+                "description": updated_description,
+                "status": ticket.status,
+                "priority": ticket.priority,
+            },
+            follow_redirects=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        body = response.get_data(as_text=True)
+        self.assertLess(body.index("<h2>Query</h2>"), body.index(original_description))
+        self.assertLess(
+            body.index(original_description),
+            body.index("<h2>Updates</h2>")
+        )
+        self.assertLess(
+            body.index("<h2>Updates</h2>"),
+            body.index(updated_description)
+        )
+
+        history = json.loads(ticket.description_history)
+        self.assertEqual(len(history), 1)
+        self.assertEqual(history[0]["description"], original_description)
+        self.assertIn("changed_at", history[0])
 
     def test_edit_ticket_presents_form_with_current_details(self):
         ticket = self.add_ticket("Edit Test Ticket")
@@ -184,15 +233,22 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("Detail page test", response.get_data(as_text=True))
 
-    def test_ticket_list_pagination_shows_next_page(self):
+    def test_ticket_list_pagination_sorts_newest_first(self):
         for number in range(1, 12):
-            self.add_ticket(f"Pagination ticket {number}")
+            ticket = self.add_ticket(f"Pagination ticket {number}")
+            ticket.created_at = datetime(2026, 1, number)
 
-        response = self.client.get("/tickets?page=2")
-        body = response.get_data(as_text=True)
+        first_page = self.client.get("/tickets?page=1")
+        first_page_body = first_page.get_data(as_text=True)
+        second_page = self.client.get("/tickets?page=2")
+        second_page_body = second_page.get_data(as_text=True)
 
-        self.assertEqual(response.status_code, 200)
-        self.assertIn("Pagination ticket 11", body)
+        self.assertEqual(first_page.status_code, 200)
+        self.assertIn("Pagination ticket 11", first_page_body)
+        self.assertNotIn(">Pagination ticket 1</a>", first_page_body)
+        self.assertEqual(second_page.status_code, 200)
+        self.assertIn(">Pagination ticket 1</a>", second_page_body)
+        self.assertNotIn("Pagination ticket 11", second_page_body)
 
     def test_editing_resolved_ticket_clears_resolved_at_and_updates_status(self):
         ticket = self.add_ticket("Reopen test", status="Resolved")
