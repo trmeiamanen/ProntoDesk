@@ -127,6 +127,7 @@ def create_and_populate(conn):
             email VARCHAR(254) NOT NULL,
             subject VARCHAR(255) NOT NULL,
             description TEXT NOT NULL,
+            description_history TEXT NOT NULL DEFAULT '[]',
             status VARCHAR(20) NOT NULL DEFAULT 'Open'
                 CHECK (status IN ('Open', 'In Progress', 'Resolved')),
             priority VARCHAR(10) NOT NULL DEFAULT 'Low'
@@ -159,7 +160,16 @@ def initialize_if_missing():
         """).fetchone()
 
         if exists:
-            print("Ticket table already exists. No changes made.")
+            columns = {
+                row[1] for row in conn.execute("PRAGMA table_info(ticket)")
+            }
+            if "description_history" not in columns:
+                conn.execute("""
+                    ALTER TABLE ticket
+                    ADD COLUMN description_history TEXT NOT NULL DEFAULT '[]'
+                """)
+                print("Added description history column.")
+            print("Ticket table already exists.")
             return
 
         create_and_populate(conn)

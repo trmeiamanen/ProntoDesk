@@ -8,6 +8,7 @@ from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 from init_db import initialize_if_missing
 from datetime import datetime
+import json
 
 # Create the web app
 
@@ -40,6 +41,7 @@ class Ticket(db.Model):
     email = db.Column(db.String(254), nullable=False)                  # Customer's email address
     subject = db.Column(db.String(255), nullable=False)                # Short title of the problem
     description = db.Column(db.Text, nullable=False)                   # Full description of the problem (long text)
+    description_history = db.Column(db.Text, nullable=False, default='[]')
 
     status = db.Column(db.String(20), nullable=False, default='Open')  # Open, In Progress or Resolved - starts as Open
     priority = db.Column(db.String(10), nullable=False, default='Low') # High or Low
@@ -138,7 +140,6 @@ def list_tickets():
 
     # Get the tickets for the current page
     tickets = pagination.items
-
     # Send the tickets, selected filter and pagination to the HTML page
     return render_template(
         'tickets.html',
@@ -158,7 +159,33 @@ def list_tickets():
 def ticket_detail(id):
                                                                     # Find the ticket, or show a "Not Found" page if that number does not exist
     ticket = Ticket.query.get_or_404(id)
-    return render_template('ticket_detail.html', ticket=ticket)
+
+    # Get the description history from the ticket, or an empty list if there is no history.
+    description_history = json.loads(ticket.description_history or '[]')
+
+    # Build a list of description updates, including the current description as the last item.
+    if description_history:
+        query_description = description_history[0]['description']
+        description_updates = []
+        for index in range(1, len(description_history)):
+            description_updates.append({
+                'changed_at': description_history[index - 1]['changed_at'],
+                'description': description_history[index]['description']
+            })
+        description_updates.append({
+            'changed_at': description_history[-1]['changed_at'],
+            'description': ticket.description
+        })
+    else:
+        query_description = ticket.description
+        description_updates = []
+
+    return render_template(
+        'ticket_detail.html',
+        ticket=ticket,
+        query_description=query_description,
+        description_updates=description_updates
+    )
 
 
 
@@ -177,7 +204,15 @@ def edit_ticket(id):
         ticket.name = request.form['name']
         ticket.email = request.form['email']
         ticket.subject = request.form['subject']
-        ticket.description = request.form['description']
+        query_description = request.form['description']
+        if query_description != ticket.description:
+            history = json.loads(ticket.description_history or '[]')
+            history.append({
+                'changed_at': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+                'description': ticket.description
+            })
+            ticket.description_history = json.dumps(history)
+            ticket.description = query_description
         new_status = request.form['status']
 
         if new_status == 'Resolved' and ticket.status != 'Resolved':
