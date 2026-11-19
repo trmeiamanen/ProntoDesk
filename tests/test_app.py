@@ -118,6 +118,17 @@ class ProntoDeskTests(unittest.TestCase):
         self.assertIn("In progress ticket", body)
         self.assertNotIn("Resolved ticket", body)
 
+    def test_search_filters_tickets_by_subject_keyword(self):
+        self.add_ticket("Cannot reset password")
+        self.add_ticket("Invoice question")
+
+        response = self.client.get("/tickets?search=PASSWORD")
+        body = response.get_data(as_text=True)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Cannot reset password", body)
+        self.assertNotIn("Invoice question", body)
+
     def test_missing_ticket_returns_404(self):
         response = self.client.get("/ticket/999999")
 
