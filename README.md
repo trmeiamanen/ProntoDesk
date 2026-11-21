@@ -89,7 +89,11 @@ python -m unittest discover -s tests -v
 - **Project:** Option A – Customer Support Ticket Web App
 - **Lecturer:** Américo Rio
 - **Group:** 4
+- **David Reilly** – 261019933
+- **Leonie McLaughlin** – 262013081
+- **Ruben Miguel** – 263042104
 - **Submission deadline:** 21 December 2026
+
 
 ## License
 
