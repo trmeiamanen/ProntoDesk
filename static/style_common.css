@@ -430,6 +430,7 @@ input.input-error:focus {
 .ticket-description {
     line-height: 1.6;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 /* Ticket Details panel */
